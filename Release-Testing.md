@@ -1,0 +1,1 @@
+Still mostly described at https://github.com/eclipse/kuksa.val/wiki/Release-Testing
