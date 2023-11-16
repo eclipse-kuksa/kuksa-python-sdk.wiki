@@ -1,1 +1,1 @@
-Still mostly described at https://github.com/eclipse/kuksa.val/wiki/Release-Testing
+Still mostly described at https://github.com/eclipse/kuksa.val/wiki/Release-Testing as all testing is towards server/broker
