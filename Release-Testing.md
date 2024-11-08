@@ -135,7 +135,16 @@ Test Client> getValue Vehicle.Speed
 Test Client> 
 ```
 
-## KUKSA Client Docker
+# KUKSA Server Docker
+
+```
+docker pull ghcr.io/eclipse/kuksa.val/kuksa-val:master
+docker run -it --rm -p 127.0.0.1:8090:8090 -e LOG_LEVEL=ALL ghcr.io/eclipse/kuksa.val/kuksa-val:master
+```
+
+
+### KUKSA-Client (docker or not)
+
 
 Do as below, checks given as comments with `#`
 
@@ -191,17 +200,6 @@ Test Client> getValue Vehicle.Speed
 
 ```
 
-# KUKSA Server Docker
-
-```
-docker pull ghcr.io/eclipse/kuksa.val/kuksa-val:master
-docker run -it --rm -p 127.0.0.1:8090:8090 -e LOG_LEVEL=ALL ghcr.io/eclipse/kuksa.val/kuksa-val:master
-```
-
-
-## KUKSA-Client (docker or not)
-
-Test with kuksa-client like above
 
 # Test after creating new kuksa-client PyPI package (TLS, token)
 
