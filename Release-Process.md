@@ -1,3 +1,25 @@
+# NEWS 2024-11-19
+
+Changes ongoing in https://github.com/eclipse-kuksa/kuksa-python-sdk/pull/37
+
+Changes in workflow if/when merged
+
+* You create a PyPI-release and Draft github release by uploading a tag of the form X.Y.Z* to the repo
+* That will trigger build and upload of pypi-release
+* It will also create a draft github release
+  * When done, visit it and generate release notes as appropriate
+  * Then publish it
+
+
+
+
+# Old wiki below
+
+
+
+
+
+
 See also https://github.com/eclipse/kuksa.val/wiki/Release-Process
 
 See also content of previous releases
