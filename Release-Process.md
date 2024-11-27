@@ -79,7 +79,9 @@ To check all but ignore third party (submodule) code do from root repo folder:
 
 For all releases except patch releases we intend to update dependencies to latest.
 (Unless there is a good reason not to do it).
-The reason for this is that it is more likely that security vulnerabilities (if detected) will be fixed on recent releases. 
+The reason for this is that it is more likely that security vulnerabilities (if detected) will be fixed on recent releases.
+
+First step is to update versions in `pyproject.toml` and `setup.cfg` if needed. For `grpcio-tools` it is important to use compatible versions in `pyproject.toml` (which controls which version tuse when generating grpc files) and `setup.cfg` (which indirectly through generated `requirements.txt` controls which version to use in runtime.) 
 
 ```console
 cd kuksa-client
