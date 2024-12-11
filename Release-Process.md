@@ -1,59 +1,3 @@
-# NEWS 2024-11-19
-
-Changes ongoing in https://github.com/eclipse-kuksa/kuksa-python-sdk/pull/37
-
-Changes in workflow if/when merged
-
-* You create a PyPI-release and Draft github release by uploading a tag of the form X.Y.Z* to the repo
-* That will trigger build and upload of pypi-release
-* It will also create a draft github release
-  * When done, visit it and generate release notes as appropriate
-  * Then publish it
-
-
-
-
-# Old wiki below
-
-
-
-
-
-
-See also https://github.com/eclipse/kuksa.val/wiki/Release-Process
-
-See also content of previous releases
-
-# Checklist
-
-- [ ] Make sure we are feature complete
-- [ ] Check links
-- [ ] Update dependencies
-- [ ] Create kuksa-client PyPI pre-release 
-- [ ] Perform testing
-- [ ] Create local release tag
-- [ ] Upload "official" PyPI release
-- [ ] Update kuksa.val.feeder components to use new PyPI release and test them
-- [ ] Feeder test passed (Not Alpha components/features)
-- [ ] Create github tag for repo
-- [ ] Docker containers have been triggered and generated and tested for both this repo and feeders
-- [ ] Create github pre-release of this repo
-- [ ] Create github pre-release of kuksa.val.feeders
-- [ ] Merge release-branches (if used) back to master/main
-- [ ] Project lead informed
-- [ ] Official release approval received
-- [ ] Releases transformed to official releases
-
-# Release Process in short
-
-1. Merge all functional changes that should be included
-2. Create a PyPI pre-release of kuksa-python-sdk (needed for sanity checks)
-3. Perform testing according to https://github.com/eclipse/kuksa-python-sdk/wiki/Release-Testing
-4. When all findings are corrected and if needed retested, then tag and upload a tag
-5. Create an official PyPI release of kuksa-client
-6. Update kuksa.val.feeders to use the new official PyPI release (remove `--pre, set version, regenerate from `*.in`) and do some sanity check
-7. If it works create a Github pre-release
-8. Ask project owners to review and approve release, When done transform to real release
 
 # Make sure we are feature complete
 
@@ -80,8 +24,11 @@ To check all but ignore third party (submodule) code do from root repo folder:
 For all releases except patch releases we intend to update dependencies to latest.
 (Unless there is a good reason not to do it).
 The reason for this is that it is more likely that security vulnerabilities (if detected) will be fixed on recent releases.
+If you are a committer, check that no vulnerabilities are reported in the Security tab
 
-First step is to update versions in `pyproject.toml` and `setup.cfg` if needed. For `grpcio-tools` it is important to use compatible versions in `pyproject.toml` (which controls which version tuse when generating grpc files) and `setup.cfg` (which indirectly through generated `requirements.txt` controls which version to use in runtime.) 
+First step is to update versions in `pyproject.toml` and `setup.cfg` if needed. For `grpcio-tools` it is important to use the same version in `pyproject.toml` (which controls which version to use when generating grpc files) and `setup.cfg` (which indirectly through generated `requirements.txt` controls which version to use in runtime.) 
+
+Then update exact versions 
 
 ```console
 cd kuksa-client
@@ -89,45 +36,34 @@ pip-compile --upgrade --resolver=backtracking setup.cfg
 pip-compile --upgrade --extra=test --output-file=test-requirements.txt --resolver=backtracking setup.cfg
 ```
 
-Trigger builds manually
+# Create Pull Request
 
-![image](https://github.com/eclipse/kuksa.val/assets/30996601/9da01e3d-865b-4c4c-b2b2-0b6f822fc1a1)
-
-In total four builds, below plus kuksa-val:
-
-![image](https://github.com/eclipse/kuksa.val/assets/30996601/0e7f1e03-e2bb-4682-ab3b-e45cdb5106f0)
-
-
-Do the same for [feeder](https://github.com/eclipse/kuksa.val.feeders/wiki/Release-Process#create-docker-releases)
-
+If you changed something, create a pull request, have it reviewed and merged and verify that all checks pass
 
 # Creating Releases/Pre-releases for kuksa-client
 
-For testing purposes [kuksa.val.feeders](https://github.com/eclipse/kuksa.val.feeders) may need pre-releases of the [kuksa-client](https://github.com/eclipse/kuksa.val/tree/master/kuksa-client) Python package. This can be done as follows.
+The repo use [semantic versioning](https://semver.org/) for both docker images and pypi packages.
+[Pep 0440](https://peps.python.org/pep-0440/) describes Python versioning scheme. 
+It can be noted that semver and Pep have somewhat different requirements.
 
-[Pep 0440](https://peps.python.org/pep-0440/) describes Python versioning scheme. An alpha-release can be uploaded as a pre-release to pypi.
+If you have created a pypi release then that number can only be reused if a kuksa-client pypi contributor actually deletes it. That is cumbersome.
 
-To create a pre-release a clean tagged repository is needed. Note that the whole repository needs to be clean even if you are to only create a kuksa-client pre-release.
+* If you are to create a final release, use a tag of the form `X.Y.X`, for example `0.5.0`
+* If you are to create a pre-release for testing, use a tag of the form `X.Y.Z-*`. The dash is needed for ghcr, and will be ignored for pypi builds.
+  * Use "alpha" for arbitrary builds during development, using intended next version as tag. If last release for example was `0.5.0`, then a good pre-release is `0.5.1-a1` or `0.6.0-a1`. If you need more increment the suffix, like `a2`, `a3`, and so on.   
+  * Use "rc" for release candidates, using intended next version as tag. If next intended release is `0.6.0`, then a good tag is `0.6.0-rc1`. 
 
-```console
-cd ~/kuksa.val
-# Or do a "git status" and check that it reports a clean status
-git clean -fdx
-git tag -a 0.4.0a1
-```
+Get the commit you want from the remote, tag it and push the tag to the official kuksa-python-sdk remote.
 
-The pre-release identifier (`a1` above) shall follow PEP versioning rules. As of now we have started with `a1`, i.e. `a0` has not been used.
+Check build results, upon success there should be:
 
-You can check that you get the wanted version like below. If you get something saying `post` or `dirty` your repository is likely not clean or you have not tagged the latest commit. The warning comes from [pyproject.toml](https://github.com/eclipse/kuksa.val/blob/master/kuksa-client/pyproject.toml) but does not have any effect.
+* A new pypi release visible at https://pypi.org/project/vss-tools/#history
+* A new ghcr package visible at https://github.com/eclipse-kuksa/kuksa-python-sdk/pkgs/container/kuksa-python-sdk%2Fkuksa-client
+* A new GitHub Release visible (but not published) at https://github.com/eclipse-kuksa/kuksa-python-sdk/releases 
 
-```console
-user@debian:~/kuksa.val/kuksa-client$ pip install setuptools-git-versioning
-user@debian:~/kuksa.val/kuksa-client$ python -m setuptools_git_versioning
-[2023-04-13 10:51:37,352]  WARNING: tag_filter is not a valid function reference: Wrong reference name: [0-9]+.[0-9]+.[0-9]+
-[2023-04-13 10:51:37,481]  WARNING: tag_filter is not a valid function reference: Wrong reference name: [0-9]+.[0-9]+.[0-9]+
-0.4.0a1
-```
-Then you can build the distribution like this. Make sure that the end-result will have names similar to this.
+# Manual build and upload to pypi
+
+*Note: Normally not needed as handled automatically when you push a tag like described above!*
 
 ```console
 user@debian:~/kuksa.val/kuksa-client$ rm -rf dist 
@@ -176,6 +112,8 @@ If successful it will be shown as a pre-release at pypi
 ![image](https://user-images.githubusercontent.com/30996601/231711020-2f0f1263-68f9-4f58-8231-18b2abe64483.png)
 
 
+# Using pre-releases
+
 By default pip does not install pre-releases, so you need to specify that with `--pre`. Just requesting kuksa-client to be installed will result in the latest stable release will be used:
 
 ```console
@@ -203,17 +141,17 @@ pip3 install --pre --index-url https://test.pypi.org/simple/  --extra-index-url
 pip3 install --pre --index-url https://test.pypi.org/simple/  kuksa-client==0.4.0a1
 ```
 
-## Using pre-releases in kuksa.val.feeder
+## Using pre-releases in Kuksa Providers
 
-To be able to use a pre-release two things must be modifed. The first version dependency like in [requirements.in](https://github.com/eclipse/kuksa.val.feeders/blob/main/dbc2val/requirements.in). There the dependency must be changed so it includes or possibly even require a newer version. For the `0.4.0a1` example the version requirement `kuksa-client ~= 0.3.0` must be changed, for example to `kuksa-client >= 0.4.0a1`. That will accept any 0.4.* release (we hope), including pre-releases. Specifying `kuksa-client ~= 0.4.0` does not work.
+To be able to use a pre-release two things must be modifed. The first version dependency like in [requirements.in](https://github.com/eclipse-kuksa/kuksa-can-provider/blob/main/requirements.in). There the dependency must be changed so it includes or possibly even require a newer version. For the `0.4.0a1` example the version requirement `kuksa-client ~= 0.3.0` must be changed, for example to `kuksa-client >= 0.4.0a1`. That will accept any 0.4.* release (we hope), including pre-releases. Specifying `kuksa-client ~= 0.4.0` does not work.
 
-The [requirements.txt](https://github.com/eclipse/kuksa.val.feeders/blob/main/dbc2val/requirements.txt) file must be regenerated considering pre-releases.
+The [requirements.txt](https://github.com/eclipse-kuksa/kuksa-can-provider/blob/main/requirements.txt) file must be regenerated considering pre-releases.
 
 ```console
 pip-compile --upgrade --pre requirements.in
 ```
 
-Finally any file using `pip install` must be updated to also include pre-releases, like [Dockerfile](https://github.com/eclipse/kuksa.val.feeders/blob/main/dbc2val/Dockerfile)
+Finally any file using `pip install` must be updated to also include pre-releases, like [Dockerfile](https://github.com/eclipse-kuksa/kuksa-can-provider/blob/main/Dockerfile)
 
 ```
 RUN /opt/venv/bin/python3 -m pip install --upgrade pip \
@@ -222,28 +160,18 @@ RUN /opt/venv/bin/python3 -m pip install --upgrade pip \
 
 *Creating alpha PyPI packages is only needed if you cannot test with a locally installed kuksa-client package, for instance to build docker containers!*
 
-## How to create kuksa.val.feeder releases.
 
-See https://github.com/eclipse/kuksa.val.feeders/wiki/Release-Process
+# Publish Release
 
-# Create KUKSA.val Github release
+Releases created by CI are visible on the [release page](https://github.com/eclipse-kuksa/kuksa-python-sdk/releases) for committers, but they are not published. To publish do this:
 
-* Tag the repo and upload tag
-* Hopefully this will trigger builds of at least databroker and databroker-cli and publish new docker containers
-* Fetch `*.zip` binaries for databroker and databroker-cli
-
-Take latest arm64/amd64 images from latest build on `master` (or the right tag)
-
-https://github.com/eclipse/kuksa.val/actions/workflows/kuksa_databroker_build.yml
-
-https://github.com/eclipse/kuksa.val/actions/workflows/kuksa_databroker-cli_build.yml
-
-I.e. in total 4 *.zip files shall be downloaded and added to the release
-
-* Create a pre-release based on tag.
-* For now, as long as repo has not been split, the release name shall be `KUKSA.val X.Y.Z Release`
 * Manually select previous release and generate release notes
 * Copy instructions based on previous release (part above `## What's Changed`), i.e. information on how to fetch from docker
 * Also say something about the included *.zip files
-* Select "Set as a pre-release "
+* Select "Set as a pre-release"
+* Publish
+
+Then inform the Kuksa Project lead, they are the only one allowed to remove the "pre-release" label
+
+
 
