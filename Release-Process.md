@@ -42,6 +42,8 @@ If you changed something, create a pull request, have it reviewed and merged and
 
 # Creating Releases/Pre-releases for kuksa-client
 
+**Do not use tags of the form `1.2.3a1` for pre-releases, instead use `1.2.3-a1`**
+
 The repo use [semantic versioning](https://semver.org/) for both docker images and pypi packages.
 [Pep 0440](https://peps.python.org/pep-0440/) describes Python versioning scheme. 
 It can be noted that semver and Pep have somewhat different requirements.
