@@ -173,5 +173,10 @@ Releases created by CI are visible on the [release page](https://github.com/ecli
 
 Then inform the Kuksa Project lead, they are the only one allowed to remove the "pre-release" label
 
+# Clean-up policy
+
+* Everything related to pre-releases may be deleted (alpha/rc tags and related content)
+* Real tags/releases (for version like `1.2.3`) shall never be removed, neither shall branches handling that tag
+
 
 
