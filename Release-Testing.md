@@ -10,7 +10,7 @@ This page intends to list the tests that we shall/must do before we do a release
 
 # Basic testing with Databroker (Insecure, No TLS)
 
-`erik@debian3:~/kuksa.val/kuksa_databroker$ cargo run --bin databroker -- --metadata ../data/vss-core/vss_release_4.0.json --insecure`
+`sebastian@Dev kuksa-databroker % cargo run --bin databroker -- --metadata ./data/vss-core/vss_release_6.0.json `
 
 ## Python Client test
 
